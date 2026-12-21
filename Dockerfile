@@ -1,10 +1,16 @@
-# Use official non-root Nginx image
-FROM nginxinc/nginx-unprivileged:alpine
+update this 
 
-# Copy website files as read-only (owned by root, readable by nginx)
-COPY --chown=root:root --chmod=444 index.html /usr/share/nginx/html/index.html
 
-# Expose port 8080
+# Use Nginx official image
+FROM nginx:alpine
+
+# Remove default website
+RUN rm -rf /usr/share/nginx/html/*
+
+# Copy website files
+COPY . /usr/share/nginx/html/
+
+# Expose port 80
 EXPOSE 80
 
 # Start Nginx
