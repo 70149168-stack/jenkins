@@ -1,10 +1,10 @@
 # Use official non-root Nginx image
 FROM nginxinc/nginx-unprivileged:alpine
 
-# Copy website files (as non-root user)
-COPY --chown=nginx:nginx index.html /usr/share/nginx/html/index.html
+# Copy website files as read-only (owned by root, readable by nginx)
+COPY --chown=root:root --chmod=444 index.html /usr/share/nginx/html/index.html
 
-# Expose port 8080 (non-root user port 80 bind nahi kar sakta)
+# Expose port 8080
 EXPOSE 8080
 
 # Start Nginx
