@@ -5,7 +5,7 @@ FROM nginxinc/nginx-unprivileged:alpine
 COPY --chown=root:root --chmod=444 index.html /usr/share/nginx/html/index.html
 
 # Expose port 8080
-EXPOSE 8080
+EXPOSE 80
 
 # Start Nginx
 CMD ["nginx", "-g", "daemon off;"]
